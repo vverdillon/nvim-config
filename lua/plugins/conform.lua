@@ -1,6 +1,5 @@
 return {
     "https://github.com/stevearc/conform.nvim",
-    opts = {},
     event = { "BufReadPre", "BufNewFile" },
     config = function()
         local conform = require("conform")
@@ -31,7 +30,7 @@ return {
                 stylua = { prepend_args = { "--indent-type", "Spaces", "--indent-width", "4" } },
             },
             format_on_save = {
-                lsp_fallback = true,
+                lsp_format = "fallback",
                 timeout_ms = 500,
             },
         })

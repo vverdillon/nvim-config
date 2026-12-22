@@ -34,7 +34,10 @@ return {
         },
         {
             "<leader>F",
-            "<cmd>lua vim.lsp.buf.format({async = true})<cr>",
+            function()
+                -- same formatter as on save (conform), LSP only as fallback
+                require("conform").format({ async = true, lsp_format = "fallback" })
+            end,
             desc = "Format buffer",
             mode = { "n", "x" },
         },
@@ -68,12 +71,9 @@ return {
             settings = {
                 pylsp = {
                     plugins = {
-                        -- formatter options
+                        -- formatter options: disabled, python is formatted by ruff (conform)
                         black = { enabled = false },
-                        autopep8 = {
-                            enabled = true,
-                            args = { "--indent-size=2" }
-                        },
+                        autopep8 = { enabled = false },
                         yapf = { enabled = false },
                         -- linter options
                         pyflakes = { enabled = false },

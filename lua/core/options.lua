@@ -47,7 +47,9 @@ opt.list = true
 opt.listchars:append({ nbsp = "␣", trail = "•", precedes = "«", extends = "»", tab = "> " })
 
 -- Auto save when leaving insert mode or losing focus
-vim.api.nvim_create_autocmd({ "InsertLeave", "TextChanged" }, {
+-- `noautocmd` skips BufWritePre, so auto save never triggers formatting:
+-- formatting only happens on an explicit save (:w / <C-s>)
+vim.api.nvim_create_autocmd({ "InsertLeave", "FocusLost" }, {
     pattern = "*",
-    command = "silent! wall",
+    command = "silent! noautocmd wall",
 })
