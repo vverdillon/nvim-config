@@ -2,18 +2,17 @@ return {
     "https://github.com/hrsh7th/nvim-cmp",
     event = { "InsertEnter", "CmdlineEnter" },
     dependencies = {
-        "https://github.com/hrsh7th/cmp-buffer",  -- source pour compléter le texte déjà présent dans le buffer
-        "https://github.com/hrsh7th/cmp-path",    -- source pour compléter les chemins des fichiers
-        "https://github.com/hrsh7th/cmp-cmdline", -- source pour les completions de la cmdline de vim
+        "https://github.com/hrsh7th/cmp-buffer",  -- source to complete already present in the buffer
+        "https://github.com/hrsh7th/cmp-path",    -- source to complete file paths
+        "https://github.com/hrsh7th/cmp-cmdline", -- source for vim cmd line
         {
             "https://github.com/L3MON4D3/LuaSnip",
-            -- follow latest release.
-            version = "v2.*", -- Replace <CurrentMajor> by the latest released major (first number of latest release)
+            version = "*",
             build = "make install_jsregexp",
         },
-        "https://github.com/saadparwaiz1/cmp_luasnip",     -- ajoute LuaSnip à l'autocompletion
-        "https://github.com/rafamadriz/friendly-snippets", -- collection de snippets pratiques
-        "https://github.com/hrsh7th/cmp-emoji",            -- complétion d'émojis à la saisie de :
+        "https://github.com/saadparwaiz1/cmp_luasnip",     -- add LUaSnip for autcompletion
+        "https://github.com/rafamadriz/friendly-snippets", -- friendly snippets
+        "https://github.com/hrsh7th/cmp-emoji",            -- emoji completion
         "https://github.com/onsails/lspkind.nvim",         -- vs-code pictogrammes
     },
     config = function()
@@ -23,14 +22,14 @@ return {
 
         local lspkind = require("lspkind")
 
-        -- chargement des snippets (e.g. friendly-snippets)
+        -- load snippets (e.g. friendly-snippets)
         require("luasnip.loaders.from_vscode").lazy_load()
 
         cmp.setup({
             completion = {
                 completeopt = "menu,menuone,preview,noselect",
             },
-            snippet = { -- on utilise luasnip comme moteur de snippets
+            snippet = { -- use lusnip as snippets engine
                 expand = function(args)
                     luasnip.lsp_expand(args.body)
                 end,
@@ -43,27 +42,27 @@ return {
                 ["<C-f>"] = cmp.mapping.scroll_docs(1),
                 ["<C-Space>"] = cmp.mapping.complete(),
                 ["<C-e>"] = cmp.mapping.abort(),
-                ["<CR>"] = cmp.mapping.confirm({ select = true }), -- Accepte la sélection courante. Mettre à `false` pour ne confirmer que les items explicitement sélectionnés
+                ["<CR>"] = cmp.mapping.confirm({ select = true }), -- Accept the current selection. Set to `false` to only confirm explicitly selected items
             },
 
-            -- sources pour l'autocompletion
+            -- autocompletion sources
             sources = cmp.config.sources({
                 { name = "nvim_lsp" }, -- lsp
                 { name = "nvim_lua" },
                 { name = "luasnip" },  -- snippets
-                { name = "buffer" },   -- texte du buffer courant
-                { name = "path" },     -- chemins dy système de fichier
+                { name = "buffer" },   -- text of the current buffer
+                { name = "path" },     -- file system paths
                 { name = "emoji" },    -- emojis
             }),
 
             formatting = {
-                -- Comportement par défaut
+                -- Default behavior
                 expandable_indicator = true,
-                -- Champs affichés par défaut
+                -- Fields displayed by default
                 fields = { "abbr", "kind", "menu" },
                 format = lspkind.cmp_format({
                     mode = "symbol_text",
-                    -- On suffixe chaque entrée par son type
+                    -- prefix each entry with its type
                     menu = {
                         nvim_lsp = "[LSP]",
                         buffer = "[Buffer]",
@@ -76,7 +75,7 @@ return {
             },
         })
 
-        -- `/` complétion
+        -- `/` completion
         cmp.setup.cmdline("/", {
             mapping = cmp.mapping.preset.cmdline(),
             sources = {
@@ -84,7 +83,7 @@ return {
             },
         })
 
-        -- `:` complétion
+        -- `:` completion
         cmp.setup.cmdline(":", {
             mapping = cmp.mapping.preset.cmdline(),
             sources = cmp.config.sources({

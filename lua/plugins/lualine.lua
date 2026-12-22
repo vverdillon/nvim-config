@@ -3,9 +3,9 @@ return {
     dependencies = { "https://github.com/nvim-tree/nvim-web-devicons" },
     config = function()
         local lualine = require("lualine")
-        local lazy_status = require("lazy.status") -- affiche le nombre de mise à jour plugins lazy dans la barre
+        local lazy_status = require("lazy.status") -- show the number of lazy plugin updates in the bar
 
-        -- configuration de lualine
+        -- lualine configuration
         lualine.setup({
             options = {
                 icons_enabled = true,

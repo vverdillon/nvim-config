@@ -7,8 +7,8 @@ return {
 
         conform.setup({
             formatters_by_ft = {
-                ["c"] = { "uncrustify" },
-                ["cpp"] = { "uncrustify" },
+                ["c"] = { "clang-format" },
+                ["cpp"] = { "clang-format" },
                 css = { "prettier" },
                 elm = { "elm_format" },
                 graphql = { "prettier" },

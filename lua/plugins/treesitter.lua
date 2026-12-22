@@ -24,16 +24,16 @@ return {
     config = function()
         local treesitter = require("nvim-treesitter")
 
-        -- configuration de treesitter
+        -- treesitter configuration
         treesitter.setup({
-            -- activation de la coloration syntaxique
+            -- enable syntax highlighting
             highlight = {
                 enable = true,
             },
-            -- activation de l'indentation améliorée
+            -- enable improved indentation
             indent = { enable = true },
 
-            -- langages installés et configurés
+            -- installed and configured languages
             ensure_installed = {
                 "asm",
                 "c",
@@ -59,8 +59,8 @@ return {
                 "vim",
                 "yaml",
             },
-            -- lorse de l'appui sur <Ctrl-space> sélectionne le bloc
-            -- courant spécifique au langage de programmation
+            -- pressing <Ctrl-space> selects the current
+            -- language-specific block
             incremental_selection = {
                 enable = true,
                 keymaps = {

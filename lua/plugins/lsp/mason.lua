@@ -7,23 +7,7 @@ return {
         local mason = require("mason")
         local mason_lspconfig = require("mason-lspconfig")
 
-        -- Path to python
-        mason.setup({
-            path = "/usr/bin/python3.14"
-        })
-
-        -- Active mason et personnalise les icônes
-        mason.setup({
-            ui = {
-                icons = {
-                    package_installed = "✓",
-                    package_pending = "➜",
-                    package_uninstalled = "✗",
-                },
-            },
-        })
-
-        -- Active mason et personnalise les icônes
+        -- activate Mason and icons configuration
         mason.setup({
             ui = {
                 icons = {
@@ -36,14 +20,15 @@ return {
 
         mason_lspconfig.setup({
             automatic_enable = true,
-            -- Liste des serveurs à installer par défaut
-            -- List des serveurs possibles : https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md
+            -- Default lsp server list
+            -- https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md
             ensure_installed = {
                 "clangd", -- c/c++
                 "cssls",
                 "elmls",
                 "graphql",
                 "html",
+                "jdtls",
                 "lua_ls",
                 "pylsp",         -- python
                 "ruff",

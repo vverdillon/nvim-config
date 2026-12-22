@@ -20,14 +20,14 @@ return {
                     horizontal = {
                         prompt_position = "top",
                         preview_width = 0.50,
-                        results_width = 0.50,
+                        results_width = 0.60,
                     },
                 },
 
                 -- path_display = { "smart" }, -- reduce path size
                 file_ignore_patterns = { ".git/", "node_modules" },
 
-                -- telescope dans preview qui marche pas avec treesitter
+                -- telescope preview doesn't work with treesitter
                 preview = {
                     treesitter = false,
                 },
@@ -35,10 +35,10 @@ return {
 
             extensions = {
                 fzf = {
-                    fuzzy = true,                   -- false force la recherche exacte
-                    override_generic_sorter = true, -- remplace le sorter générique
-                    override_file_sorter = true,    -- remplace le sorter de fichiers
-                    case_mode = "smart_case",       -- "smart_case", "ignore_case" ou "respect_case"
+                    fuzzy = true,                   -- false forces exact matching
+                    override_generic_sorter = true, -- override the generic sorter
+                    override_file_sorter = true,    -- override the file sorter
+                    case_mode = "smart_case",       -- "smart_case", "ignore_case" or "respect_case"
                 },
             },
         })
@@ -46,6 +46,13 @@ return {
         -- set keymaps
         vim.keymap.set("n", "<leader>ff", "<cmd>Telescope find_files<cr>")
         vim.keymap.set("n", "<leader>fg", "<cmd>Telescope live_grep<cr>")
+        -- live grep including files ignored by .gitignore
+        vim.keymap.set("n", "<leader>fG", function()
+            require("telescope.builtin").live_grep({
+                prompt_title = "Live Grep (no ignore)",
+                additional_args = { "--no-ignore" },
+            })
+        end)
         vim.keymap.set("n", "<leader>fb", "<cmd>Telescope buffers<cr>")
         vim.keymap.set("n", "<leader>fx", "<cmd>Telescope grep_string<cr>")
         vim.keymap.set("n", "<leader>fd", "<cmd>Telescope diagnostics<cr>")

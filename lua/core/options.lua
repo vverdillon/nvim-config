@@ -1,53 +1,53 @@
-local opt = vim.opt -- raccourci pour un peu plus de concision
+local opt = vim.opt -- shortcut for brevity
 
--- numéros de ligne
-opt.relativenumber = true -- affichage des numéros de ligne relatives
-opt.number = true         -- affiche le numéro absolu de la ligne active lorsque que relativenumber est activé
+-- line numbers
+opt.relativenumber = true -- show relative line numbers
+opt.number = true         -- show the absolute number of the current line when relativenumber is on
 vim.opt.softtabstop = 4
 -- tabs & indentation
-opt.tabstop = 4       -- 4 espaces pour les tabulations
-opt.shiftwidth = 4    -- 4 espaces pour la taille des indentations
+opt.tabstop = 4       -- 4 spaces for tabs
+opt.shiftwidth = 4    -- 4 spaces for indent width
 
-opt.expandtab = true  -- change les tabulations en espaces (don't feed the troll please ;) )
-opt.autoindent = true -- on garde l'indentation actuelle à la prochaine ligne
+opt.expandtab = true  -- convert tabs to spaces (don't feed the troll please ;) )
+opt.autoindent = true -- keep the current indentation on the next line
 
--- recherche
-opt.ignorecase = true -- ignore la casse quand on recherche
-opt.smartcase = true  -- sauf quand on fait une recherche avec des majuscules, on rebascule en sensible à la casse
-opt.hlsearch = true   -- surlignage de toutes les occurences de la recherche en cours
+-- search
+opt.ignorecase = true -- ignore case when searching
+opt.smartcase = true  -- unless the search contains uppercase letters, then it becomes case sensitive
+opt.hlsearch = true   -- highlight all matches of the current search
 
--- ligne du curseur
-opt.cursorline = true -- surlignage de la ligne active
+-- cursor line
+opt.cursorline = true -- highlight the current line
 
------------------------------------ apparence ---------------------------------
+---------------------------------- appearance ---------------------------------
 
--- termguicolors est nécessaire pour que les thèmes modernes fonctionnent
+-- termguicolors is required for modern colorschemes to work
 opt.termguicolors = true
-opt.background = "dark" -- dark ou light en fonction de votre préférence
-opt.signcolumn = "yes"  -- affiche une colonne en plus à gauche pour afficher les signes (évite de décaler le texte)
+opt.background = "dark" -- dark or light depending on your preference
+opt.signcolumn = "yes"  -- show an extra column on the left for signs (prevents text from shifting)
 
--- retour
-opt.backspace = "indent,eol,start" -- on autorise l'utilisation de retour quand on indente, à la fin de ligne ou au début
+-- backspace
+opt.backspace = "indent,eol,start" -- allow backspace over indentation, end of line and start of insert
 
--- presse papier
-opt.clipboard = "unnamedplus" -- on utilise le presse papier du système par défaut
+-- clipboard
+opt.clipboard = "unnamedplus" -- use the system clipboard by default
 
--- split des fenêtres
-opt.splitright = true     -- le split vertical d'une fenêtre s'affiche à droite
-opt.splitbelow = true     -- le split horizontal d'une fenêtre s'affiche en bas
+-- window splits
+opt.splitright = true     -- vertical splits open on the right
+opt.splitbelow = true     -- horizontal splits open below
 
-opt.swapfile = false      -- on supprime le pénible fichier de swap
+opt.swapfile = false      -- disable the annoying swap file
 
-opt.undofile = true       -- on autorise l'undo à l'infini (même quand on revient sur un fichier qu'on avait fermé)
+opt.undofile = true       -- persistent undo (even after closing and reopening a file)
 
-opt.iskeyword:append("-") -- on traite les mots avec des - comme un seul mot
+opt.iskeyword:append("-") -- treat words with - as a single word
 
--- affichage des caractères spéciaux
+-- show special characters
 opt.list = true
 opt.listchars:append({ nbsp = "␣", trail = "•", precedes = "«", extends = "»", tab = "> " })
 
 -- Auto save when leaving insert mode or losing focus
 vim.api.nvim_create_autocmd({ "InsertLeave", "TextChanged" }, {
-	pattern = "*",
-	command = "silent! wall",
+    pattern = "*",
+    command = "silent! wall",
 })

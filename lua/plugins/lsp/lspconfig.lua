@@ -2,12 +2,12 @@ return {
     "https://github.com/neovim/nvim-lspconfig",
     event = { "BufReadPre", "BufNewFile" },
     dependencies = {
-        -- Va permettre de remplir le plugin de complétion automatique nvim-cmp avec les résultats des LSP
+        -- Feeds LSP results into the nvim-cmp completion plugin
         "https://github.com/hrsh7th/cmp-nvim-lsp",
-        -- Ajoute les « code actions » de type renommage de fichiers intelligent, etc
+        -- Adds code actions such as smart file renaming, etc.
         { "https://github.com/antosha417/nvim-lsp-file-operations", config = true },
-        -- Utile pour éditer les fichiers lua spécifiques à la config neovim
-        -- Notamment pour éviter le "Undefined global `vim`"
+        -- Useful when editing Lua files of the neovim config
+        -- Notably avoids the "Undefined global `vim`" warning
         { "https://github.com/folke/lazydev.nvim",                  opts = {} },
     },
     keys = {
@@ -41,9 +41,9 @@ return {
     },
     config = function()
         vim.diagnostic.config({
-            -- Active les diagnostics et personnalise leur affichage
-            virtual_text = true, -- texte inline
-            underline = true,    -- soulignement rouge
+            -- Enable diagnostics and customize how they are displayed
+            virtual_text = true, -- inline text
+            underline = true,    -- red underline
             update_in_insert = true,
             severity_sort = true,
 
@@ -58,7 +58,7 @@ return {
             },
         })
 
-        -- Active les inlay hints (les petites annotations de types, etc)
+        -- Enable inlay hints (small type annotations, etc.)
         vim.lsp.inlay_hint.enable(true)
 
         -- Python
@@ -97,8 +97,8 @@ return {
         vim.lsp.config("ruff", {
             init_options = {
                 settings = {
-                    -- Arguments par défaut de la ligne de commande ruff
-                    -- (on ajoute les warnings pour le tri des imports)
+                    -- Default ruff command line arguments
+                    -- (adds warnings for import sorting)
                     args = { "--extend-select", "I" },
                 },
             },
@@ -123,6 +123,25 @@ return {
                     -- Configuration options for verible
                 },
             },
+        })
+
+        -- Java: project's Eclipse formatter profile
+        vim.lsp.config("jdtls", {
+            settings = {
+                java = {
+                    format = {
+                        settings = {
+                            url = vim.fn.getcwd() .. "/config/eclipse-formatter.xml",
+                            profile = "GL28",
+                        },
+                    },
+                },
+            },
+        })
+
+        -- C/C++
+        vim.lsp.config("clangd", {
+            cmd = { "clangd", "--query-driver=/usr/bin/c++,/usr/bin/g++,/usr/bin/gcc" },
         })
     end,
 }

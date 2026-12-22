@@ -1,86 +1,71 @@
--- On définit notre touche leader sur espace
+-- Define leader key as space key
 vim.g.mapleader = " "
 
--- Raccourci pour la fonction set
 local keymap = vim.keymap.set
 
--- on utilise ;; pour sortir du monde insertion
-keymap("i", ";;", "<ESC>", { desc = "Sortir du mode insertion avec ;;" })
+-- Clear the search highlight
+keymap("n", "<leader>nh", ":nohl<CR>", { desc = "Clear the search highlight" })
 
--- on efface le surlignage de la recherche
-keymap("n", "<leader>nh", ":nohl<CR>", { desc = "Effacer le surlignage de la recherche" })
+-- fast vertical movement: CTRL + arrow => move 4 lines
+keymap("n", "<C-Up>", "4k", { desc = "Fast move up" })
+keymap("n", "<C-Down>", "4j", { desc = "Fast move down" })
+keymap("i", "<C-Up>", "<ESC>4k", { desc = "Fast move up in insert mode" })
+keymap("i", "<C-Down>", "<ESC>4j", { desc = "Fast move down in insert mode" })
 
--- déplacement verticale rapide CTRL + flèche => déplacement de 4 caractères
-keymap("n", "<C-Up>", "4k", { desc = "Déplacement rapide vers le haut" })
-keymap("n", "<C-Down>", "4j", { desc = "Déplacement rapide vers le bas" })
-keymap("i", "<C-Up>", "<ESC>4k", { desc = "Déplacement rapide vers le haut en mode insertion" })
-keymap("i", "<C-Down>", "<ESC>4j", { desc = "Déplacement rapide vers le bas en mode insertion" })
+-------------------------------- Text movement --------------------------------
 
------------------------------ Déplacement du texte ----------------------------
+-- I moves the selected text up in visual mode (entered with v)
+keymap("v", "<S-i>", ":m .-2<CR>==", { desc = "Move selected text up in visual mode" })
+-- K moves the selected text down in visual mode (entered with v)
+keymap("v", "<S-k>", ":m .+1<CR>==", { desc = "Move selected text down in visual mode" })
 
--- I déplace le texte sélectionné vers le haut en mode visuel (activé avec v)
-keymap("v", "<S-i>", ":m .-2<CR>==", { desc = "Déplace le texte sélectionné vers le haut en mode visuel" })
--- K déplace le texte sélectionné vers le bas en mode visuel (activé avec v)
-keymap("v", "<S-k>", ":m .+1<CR>==", { desc = "Déplace le texte sélectionné vers le bas en mode visuel" })
+-- I moves the selected text up in visual line mode (entered with V)
+keymap("x", "<S-i>", ":move '<-2<CR>gv-gv", { desc = "Move selected text up in visual line mode" })
+-- K moves the selected text down in visual line mode (entered with V)
+keymap("x", "<S-k>", ":move '>+1<CR>gv-gv", { desc = "Move selected text down in visual line mode" })
 
--- I déplace le texte sélectionné vers le haut en mode visuel bloc (activé avec V)
-keymap(
-    "x",
-    "<S-i>",
-    ":move '<-2<CR>gv-gv",
-    { desc = "Déplace le texte sélectionné vers le haut en mode visuel bloc" }
-)
--- K déplace le texte sélectionné vers le bas en mode visuel (activé avec V)
-keymap(
-    "x",
-    "<S-k>",
-    ":move '>+1<CR>gv-gv",
-    { desc = "Déplace le texte sélectionné vers le bas en mode visuel bloc" }
-)
+------------------------------ Window navigation ------------------------------
 
--------------------------- Déplacement entre fenêtre --------------------------
+-- Switch window with Ctrl + direction instead of Ctrl-w + direction
+keymap("n", "<C-h>", "<C-w>h", { desc = "Move cursor to the left window" })
+keymap("n", "<C-j>", "<C-w>j", { desc = "Move cursor to the window below" })
+keymap("n", "<C-k>", "<C-w>k", { desc = "Move cursor to the window above" })
+keymap("n", "<C-l>", "<C-w>l", { desc = "Move cursor to the right window" })
 
--- Changement de fenêtre avec Ctrl + déplacement uniquement au lieu de Ctrl-w + déplacement
-keymap("n", "<C-h>", "<C-w>h", { desc = "Déplace le curseur dans la fenêtre de gauche" })
-keymap("n", "<C-j>", "<C-w>j", { desc = "Déplace le curseur dans la fenêtre du bas" })
-keymap("n", "<C-k>", "<C-w>k", { desc = "Déplace le curseur dans la fenêtre du haut" })
-keymap("n", "<C-l>", "<C-w>l", { desc = "Déplace le curseur dans la fenêtre droite" })
+-- Buffer navigation
+keymap("n", "<S-l>", ":bnext<CR>", { desc = "Go to next buffer" })
+keymap("n", "<S-h>", ":bprevious<CR>", { desc = "Go to previous buffer" })
 
--- Déplacment entre buffers
--- Navigation entre les buffers
-keymap("n", "<S-l>", ":bnext<CR>", { desc = "Aller au buffer suivant" })
-keymap("n", "<S-h>", ":bprevious<CR>", { desc = "Aller au buffer précédent" })
-
----------------------------------- Sauvegarde ---------------------------------
-keymap("n", "<C-s>", ":w<CR>", { desc = "Sauvegarder le fichier" })
--- enregistrer sous un nouveau nom
-keymap("n", "<C-S-s>", ":saveas ", { desc = "Enregistrer le fichier sous un nouveau nom" })
+------------------------------------ Save -------------------------------------
+keymap("n", "<C-s>", ":w<CR>", { desc = "Save file" })
+-- save under a new name
+keymap("n", "<C-S-s>", ":saveas ", { desc = "Save file under a new name" })
 
 -------------------------------- Update File ----------------------------------
 
-keymap("n", "<F5>", ":e<CR>G", { desc = "Recharge et aller à la fin du fichier" })
+keymap("n", "<F5>", ":e<CR>G", { desc = "Reload file and go to its end" })
 
 ------------------------------- Session Manager -------------------------------
 ----- load the session for the current directory
 keymap("n", "<leader>ls", function()
     require("persistence").load()
-end, { desc = "Charger la session pour le répertoire actuel" })
+end, { desc = "Load the session for the current directory" })
 
 -- select a session to load
 keymap("n", "<leader>lS", function()
     require("persistence").select()
-end, { desc = "Sélectionner une session à charger" })
+end, { desc = "Select a session to load" })
 
 -- load the last session
 keymap("n", "<leader>ll", function()
     require("persistence").load({ last = true })
-end, { desc = "Charger la dernière session" })
+end, { desc = "Load the last session" })
 
 -- stop Persistence => session won't be saved on exit
 keymap("n", "<leader>ld", function()
     require("persistence").stop()
-end, { desc = "Arrêter Persistence => la session ne sera pas sauvegardée à la fermeture" })
+end, { desc = "Stop Persistence => session won't be saved on exit" })
 
 ------------------------------- File Explorer ---------------------------------
 
-keymap("n", "<leader>e", ":Neotree<CR>", { desc = "Ouvrir l'explorateur de fichier" })
+keymap("n", "<leader>e", ":Neotree<CR>", { desc = "Open the file explorer" })

@@ -1,4 +1,4 @@
--- Mise en place et installation de lazy.nvim
+-- Bootstrap and install lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
     local lazyrepo = "https://github.com/folke/lazy.nvim.git"
@@ -15,17 +15,17 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- Configuration de lazy.nvim et importation des répertoires `plugins` et `plugins.lsp`
+-- Configure lazy.nvim and import the `plugins` and `plugins.lsp` directories
 require("lazy").setup({ { import = "plugins" }, { import = "plugins.lsp" } }, {
-    -- vérifie automatiquement les mises à jour des plugins mais sans notifier
-    -- lualine va se charger de nous afficher un icône
+    -- automatically check for plugin updates without notifying
+    -- lualine will show an icon instead
     checker = {
         enabled = true,
         notify = false,
     },
-    -- thème utilisé lors de l'installation de plugins
+    -- colorscheme used while installing plugins
     install = { colorscheme = { "onedark_vivid" } },
-    -- désactive la pénible notification au démarrage
+    -- disable the annoying notification at startup
     change_detection = {
         notify = false,
     },

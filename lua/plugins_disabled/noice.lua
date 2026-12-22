@@ -14,7 +14,7 @@ return {
 
         noice.setup({
             cmdline = {
-                view = "cmdline", -- au lieu du popup par défaut "cmdline_popup"
+                view = "cmdline", -- instead of the default "cmdline_popup" popup
             },
             lsp = {
                 -- override markdown rendering so that **cmp** and other plugins use **Treesitter**
