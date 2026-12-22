@@ -3,7 +3,7 @@ Configuration files of my personal nvim.
 
 ## Requirements
 
-- `nvim` >= 0.9
+- `nvim` >= 0.11
 - `tree-sitter` CLI for syntax highlighting in telescope preview.
 - `ripgrep` for live grep in telescope.
 - `fd` for file searching in telescope.
@@ -11,11 +11,11 @@ Configuration files of my personal nvim.
 
 ## Keymaps
 
-- `S-i` / `S-k` in visual mode to move up/down a selected block of texte.
+- `S-i` / `S-k` in visual mode to move up/down a selected block of text.
 - `<leader>ls` load the current session.
 - `<leader>lS` select a session to load.
-- `<leader>sl` load the last session.
-- `<leader>sd` stop Persistence => session won't be saved on exit.
+- `<leader>ll` load the last session.
+- `<leader>ld` stop Persistence => session won't be saved on exit.
 
 ## Plugins
 

@@ -42,7 +42,9 @@ return {
     config = function()
         vim.diagnostic.config({
             -- Enable diagnostics and customize how they are displayed
-            virtual_text = true, -- inline text
+            -- inline text on other lines, full message below the cursor line
+            virtual_text = { current_line = false },
+            virtual_lines = { current_line = true },
             underline = true,    -- red underline
             update_in_insert = true,
             severity_sort = true,
@@ -79,12 +81,8 @@ return {
                             enabled = true,
                             ignore = { "E501", "E111", "E114" },
                         },
-                        -- type checker
-                        pylsp_mypy = { enabled = true },
                         -- auto-completion options
                         jedi_completion = { fuzzy = true },
-                        -- import sorting
-                        pylsp_isort = { enabled = true },
                         rope_completion = { enabled = true },
                         rope_autoimport = {
                             enabled = true,
@@ -97,9 +95,10 @@ return {
         vim.lsp.config("ruff", {
             init_options = {
                 settings = {
-                    -- Default ruff command line arguments
-                    -- (adds warnings for import sorting)
-                    args = { "--extend-select", "I" },
+                    -- Also enable import sorting rules (isort, "I")
+                    lint = {
+                        extendSelect = { "I" },
+                    },
                 },
             },
         })
